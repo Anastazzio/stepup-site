@@ -24,3 +24,25 @@
 .annual-inquiry-box h3 { font-size: 1.2rem; margin-bottom: 8px; }
 .annual-inquiry-box p { margin: 0; line-height: 1.55; }
 .annual-inquiry-box a { display: inline-block; margin-top: 12px; color: #83183c; font-weight: 700; text-decoration: underline; }
+
+/* Dec 2026 accessibility pass ------------------------------------------ */
+/* Group headings moved from h4 to h3 (correct heading order); keep their look. */
+.price-block-head h3 { font-size: 1.3rem; }
+.dropin-box .price-block-head h3 { color: #fff; }
+.notice h3 { font-size: 1rem; margin-bottom: 6px; }
+/* Labels were 10px: too small to read on phones. */
+.pricing-label { font-size: 11px; }
+/* Grey text on the dark drop-in box was 3.3:1; now 6.5:1. */
+.dropin-box p.lead, .dropin-box .p-name small { color: #c4c4c0 !important; }
+/* Annual memberships link: a 44px tap target. */
+.annual-inquiry-box a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Jump-to-category menu above the long price list. */
+.pricing-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.pricing-jump a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border: 1px solid #3a3a36; border-radius: 22px; background: #fff; color: #3a3a36;
+  font: 600 14px/1.2 Archivo, Arial, sans-serif; text-decoration: none;
+}
+.pricing-jump a:hover { background: #3a3a36; color: #fff; }
+#pricing-list > [id^="price-"] { scroll-margin-top: 96px; }
+#pricing-list > [id^="price-"]:focus { outline: none; }

@@ -198,7 +198,9 @@
     banner.id = 'stepup-consent-banner';
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', text.title);
-    banner.appendChild(el('h2', text.title));
+    // Not a heading: the banner sits before the page's <h1> in the DOM, and the
+    // region is already named by aria-label.
+    banner.appendChild(el('p', text.title, 'stepup-consent-title'));
     banner.appendChild(el('p', text.description));
     var details = el('a', text.details);
     details.href = isGreek ? '/el/privacy/' : '/privacy/';
