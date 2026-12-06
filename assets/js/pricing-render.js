@@ -41,9 +41,9 @@
     noticeHost.appendChild(el("div", "badge", notice.badge || "%"));
 
     var text = document.createElement("div");
-    var h4 = document.createElement("h4");
-    h4.textContent = notice.title || "";
-    text.appendChild(h4);
+    var h3 = document.createElement("h3");
+    h3.textContent = notice.title || "";
+    text.appendChild(h3);
     if (notice.text) {
       var p = document.createElement("p");
       p.textContent = notice.text;
@@ -56,7 +56,9 @@
     row = row || {};
     var rowEl = el("div", "price-row" + (row.tbd ? " tbd" : "") +
       (row.badge_tone === "deal" ? " price-row--deal" : ""));
-    rowEl.appendChild(el("span", "q-num", row.qty || ""));
+    var qNum = el("span", "q-num", row.qty || "");
+    qNum.setAttribute("aria-hidden", "true");
+    rowEl.appendChild(qNum);
 
     var nameSpan = el("span", "p-name");
     nameSpan.appendChild(document.createTextNode(row.name || ""));
@@ -84,22 +86,29 @@
   function renderGroups(groups, data) {
     if (!listHost) return;
     listHost.innerHTML = "";
-    groups.forEach(function (group) {
-      if (group.type === "dropin") {
-        listHost.appendChild(renderDropin(group));
-      } else {
-        listHost.appendChild(renderRegular(group, data));
+    var jump = el("nav", "pricing-jump");
+    jump.setAttribute("aria-label", lang === "el" ? "Μετάβαση σε κατηγορία" : "Jump to category");
+    groups.forEach(function (group, i) {
+      var node = group.type === "dropin" ? renderDropin(group) : renderRegular(group, data);
+      node.id = "price-" + (i + 1);
+      node.setAttribute("tabindex", "-1");
+      listHost.appendChild(node);
+      if (group.name) {
+        var link = el("a", null, group.name);
+        link.href = "#" + node.id;
+        jump.appendChild(link);
       }
     });
+    if (jump.children.length > 2) listHost.parentNode.insertBefore(jump, listHost);
   }
 
   function renderHead(group) {
     var head = el("div", "price-block-head");
 
-    var h4 = document.createElement("h4");
-    h4.appendChild(document.createTextNode((group.name || "") + (group.name_tag ? " " : "")));
-    if (group.name_tag) h4.appendChild(el("span", "tbc-tag", group.name_tag));
-    head.appendChild(h4);
+    var h3 = document.createElement("h3");
+    h3.appendChild(document.createTextNode((group.name || "") + (group.name_tag ? " " : "")));
+    if (group.name_tag) h3.appendChild(el("span", "tbc-tag", group.name_tag));
+    head.appendChild(h3);
 
     head.appendChild(el("span", "tier-label", group.tier_label || ""));
     return head;
@@ -131,6 +140,8 @@
         subHead.appendChild(el("span", null, ""));
 
         var tierSpan = el("span", "tier-label");
+        tierSpan.setAttribute("role", "heading");
+        tierSpan.setAttribute("aria-level", "4");
         tierSpan.appendChild(document.createTextNode(section.label));
         if (section.tag) tierSpan.appendChild(el("span", "tbc-tag", section.tag));
         subHead.appendChild(tierSpan);

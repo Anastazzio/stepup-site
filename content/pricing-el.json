@@ -140,7 +140,7 @@
       "type": "regular",
       "name": "Mama & Baby",
       "name_tag": "",
-      "tier_label": "Νέο · από Οκτώβριο",
+      "tier_label": "Νέο",
       "sections": [
         { "label": "", "tag": "", "rows": [
             { "qty": "•", "name": "Χορός & γυμναστική με μάρσιπο", "note": "Μηνιαία τιμή", "amount": "40€", "tbd": false }
@@ -160,7 +160,7 @@
             { "qty": "•", "name": "Παιδιά 6–12 ετών & έφηβοι 13–17 ετών", "note": "", "amount": "35€", "tbd": false }
           ] }
       ],
-      "valid_note": "Aerial Acrobatics for kids, σε μηνιαία βάση.",
+      "valid_note": "Εναέρια ακροβατικά για παιδιά, σε μηνιαία βάση.",
       "extra_rows": [],
       "pay_online": false
     }
