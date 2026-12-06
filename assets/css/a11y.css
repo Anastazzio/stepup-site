@@ -1,0 +1,32 @@
+/* Accessibility & usability fixes shared by every page (Dec 2026 audit).
+   Loaded last in <head>, so it overrides the per-page inline styles. */
+
+/* 1. Focus ring visible on any background (WCAG 2.4.7 / 1.4.11):
+      dark inner ring for light backgrounds, yellow outer ring for dark ones. */
+:focus-visible{
+  outline:3px solid #3a3a36 !important;
+  outline-offset:2px !important;
+  box-shadow:0 0 0 8px #fdd711 !important;
+}
+:focus:not(:focus-visible){outline:none;}
+
+/* 2. Language switch was hidden between 901px and 1120px (small laptops, tablets
+      in landscape). Show it there; Members stays in the mobile menu and footer. */
+@media(min-width:901px) and (max-width:1120px){
+  .nav-tools{display:flex !important;gap:10px;}
+  .nav-tools .members-link{display:none;}
+}
+
+/* 3. Touch targets at least 44px tall on phones and tablets (WCAG 2.5.8). */
+@media(max-width:900px){
+  .language-switch a{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;min-width:36px;
+  }
+  .mobile-topbar .members-link,
+  .mobile-utility a{display:inline-flex;align-items:center;min-height:44px;}
+  footer ul a,
+  .footer-utility a,
+  .bottom-bar a{display:inline-flex;align-items:center;min-height:44px;}
+  footer ul li{margin:0;}
+}

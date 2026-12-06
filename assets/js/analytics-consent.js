@@ -208,7 +208,8 @@
     actions.appendChild(button(text.accept, function () { choose(true); }));
     actions.appendChild(button(text.settings, openSettings));
     banner.appendChild(actions);
-    document.body.appendChild(banner);
+    // First in the tab order, so keyboard users reach the choice before the page.
+    document.body.insertBefore(banner, document.body.firstChild);
 
     dialog = el('dialog', '', 'stepup-consent-dialog');
     dialog.setAttribute('aria-labelledby', 'stepup-consent-title');
