@@ -29,4 +29,6 @@
   .footer-utility a,
   .bottom-bar a{display:inline-flex;align-items:center;min-height:44px;}
   footer ul li{margin:0;}
+  /* Menu button was squeezed to 20px wide by the Greek top bar. */
+  .menu-toggle{width:44px;height:44px;min-width:44px;flex-shrink:0;}
 }
