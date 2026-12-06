@@ -86,7 +86,9 @@
   function renderGroups(groups, data) {
     if (!listHost) return;
     listHost.innerHTML = "";
-    var jump = el("nav", "pricing-jump");
+    /* A div, not <nav>: the site styles every <nav> as the sticky header. */
+    var jump = el("div", "pricing-jump");
+    jump.setAttribute("role", "navigation");
     jump.setAttribute("aria-label", lang === "el" ? "Μετάβαση σε κατηγορία" : "Jump to category");
     groups.forEach(function (group, i) {
       var node = group.type === "dropin" ? renderDropin(group) : renderRegular(group, data);
