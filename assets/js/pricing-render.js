@@ -102,6 +102,10 @@
       }
     });
     if (jump.children.length > 2) listHost.parentNode.insertBefore(jump, listHost);
+    /* The list is rendered after load, so a shared link like /pricing/#price-3
+       needs scrolling once the target exists. */
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && /^price-/.test(target.id)) target.scrollIntoView();
   }
 
   function renderHead(group) {
