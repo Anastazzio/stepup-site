@@ -1,0 +1,39 @@
+/* Gift-card entry points. Keep the existing site navigation and campaign isolated. */
+.nav-links .gift-cards-link,
+.mobile-links .gift-cards-link{color:var(--fuchsia);font-weight:700;white-space:nowrap;}
+
+/* Leave room for the additional item on laptops; retain every link in the menu. */
+@media(min-width:901px) and (max-width:1320px){
+  body>nav .nav-center,body>nav .nav-cta{display:none!important;}
+  body>nav .mobile-topbar{display:flex;margin-left:auto;}
+  body>nav .menu-toggle{display:block;margin-left:0;flex-shrink:0;}
+}
+@media(max-width:560px){
+  body>nav{padding-left:12px!important;padding-right:12px!important;gap:8px;}
+  body>nav .brand-logo img{width:88px;}
+  body>nav .mobile-topbar{gap:8px;}
+  body>nav .mobile-topbar .language-switch{gap:3px;}
+}
+
+.gift-card-promo{background:#211b21;color:#fff;padding:56px 0;border-bottom:1px solid #55434f;scroll-margin-top:90px;}
+.gift-card-promo .gift-card-promo__inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);align-items:center;gap:56px;}
+.gift-card-promo__copy{min-width:0;}
+.gift-card-promo .gift-card-promo__eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;color:#ff84c3;margin:0 0 16px;}
+.gift-card-promo h2{font-family:'Archivo',sans-serif;font-size:clamp(28px,3.8vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#f0e2d2;margin:0 0 22px;}
+.gift-card-promo .gift-card-promo__hook{font-family:'Fraunces',serif;font-size:clamp(23px,2.5vw,31px);line-height:1.35;color:#fff;margin:0 0 20px;}
+.gift-card-promo__hook strong{font-weight:500;color:#ff84c3;}
+.gift-card-promo .gift-card-promo__description{font-size:15px;line-height:1.65;color:#e4d7df;max-width:430px;margin:0 0 26px;}
+.gift-card-promo .gift-card-promo__button{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:50px;padding:13px 24px;background:#c60069;color:#fff;font-size:14px;font-weight:700;text-decoration:none;transition:background .2s ease;}
+.gift-card-promo .gift-card-promo__button:hover{background:#a50058;}
+.gift-card-promo .gift-card-promo__deadline{font-size:12px;line-height:1.6;color:#e4d7df;margin:16px 0 0;}
+.gift-card-promo__art{display:block;width:100%;max-width:330px;justify-self:end;}
+.gift-card-promo .gift-card-promo__art img{display:block;width:100%;height:auto;aspect-ratio:1122/1402;object-fit:contain;filter:none;}
+@media(max-width:760px){
+  .gift-card-promo{padding:42px 0;}
+  .gift-card-promo .gift-card-promo__inner{grid-template-columns:minmax(0,1fr);gap:30px;}
+  .gift-card-promo__art{max-width:260px;justify-self:center;}
+}
+@media(max-width:400px){
+  .gift-card-promo .gift-card-promo__button{width:100%;gap:16px;}
+}
+@media(prefers-reduced-motion:reduce){.gift-card-promo__button{transition:none!important;}}
