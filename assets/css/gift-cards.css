@@ -1,18 +1,25 @@
-/* Gift-card entry points. Keep the existing site navigation and campaign isolated. */
-.nav-links .gift-cards-link,
-.mobile-links .gift-cards-link{color:var(--fuchsia);font-weight:700;white-space:nowrap;}
+/* Gift-card entry points: the button below the header and the homepage promotion. */
 
-/* Leave room for the additional item on laptops; retain every link in the menu. */
-@media(min-width:901px) and (max-width:1320px){
-  body>nav .nav-center,body>nav .nav-cta{display:none!important;}
-  body>nav .mobile-topbar{display:flex;margin-left:auto;}
-  body>nav .menu-toggle{display:block;margin-left:0;flex-shrink:0;}
+/* Right-aligned button in its own row below the header, so it never covers content. */
+.gift-cta-bar{display:flex;justify-content:flex-end;padding:8px 28px;background:#fff;}
+.gift-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:22px;background:#C800AA;color:#fff;font:700 14px/1 'Archivo',Arial,sans-serif;text-decoration:none;white-space:nowrap;transition:background .2s ease;}
+.gift-cta:hover{background:#3a3a36;}
+.gift-cta svg{flex-shrink:0;}
+@media(max-width:900px){.gift-cta-bar{padding:6px 16px;}}
+@media(prefers-reduced-motion:reduce){.gift-cta{transition:none;}}
+
+/* Small laptops and landscape tablets: the Greek menu needs slightly tighter spacing. */
+@media(min-width:901px) and (max-width:1023px){
+  body>nav{gap:14px!important;padding-left:16px!important;padding-right:16px!important;}
+  body>nav .brand-logo img{width:118px;}
+  body>nav .nav-center{gap:14px;margin-right:0;}
+  body>nav .nav-links{gap:11px!important;}
+  body>nav .nav-cta{padding-left:13px;padding-right:13px;}
 }
-@media(max-width:560px){
-  body>nav{padding-left:12px!important;padding-right:12px!important;gap:8px;}
-  body>nav .brand-logo img{width:88px;}
-  body>nav .mobile-topbar{gap:8px;}
-  body>nav .mobile-topbar .language-switch{gap:3px;}
+/* Very narrow phones. */
+@media(max-width:359px){
+  body>nav{gap:8px!important;padding-left:12px!important;padding-right:12px!important;}
+  body>nav .brand-logo img{width:110px;}
 }
 
 .gift-card-promo{background:#211b21;color:#fff;padding:56px 0;border-bottom:1px solid #55434f;scroll-margin-top:90px;}
